@@ -1,7 +1,5 @@
-
 output "vnet_ids" {
-  description = "Virtual Network IDs"
-
+  description = "IDs of created Virtual Networks"
   value = {
     for key, vnet in azurerm_virtual_network.vnet :
     key => vnet.id
@@ -9,15 +7,9 @@ output "vnet_ids" {
 }
 
 output "vnet_names" {
+  description = "Names of created Virtual Networks"
   value = {
     for key, vnet in azurerm_virtual_network.vnet :
     key => vnet.name
-  }
-}
-
-output "vnet_address_spaces" {
-  value = {
-    for key, vnet in azurerm_virtual_network.vnet :
-    key => vnet.address_space
   }
 }
