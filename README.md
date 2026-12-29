@@ -132,7 +132,7 @@ module "virtual_network" {
 
 ```hcl
 module "virtual_network" {
-  source = "git::https://github.com/<your-username>/<your-vnet-repository>.git?ref=main"
+  source = "git::https://github.com/SukhjiwanSinghAulakh/vnet.git"
 
   environment      = var.environment
   virtual_networks = var.virtual_networks
