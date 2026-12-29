@@ -1,3 +1,16 @@
+variable "environment" {
+  description = "Deployment environment"
+  type        = string
+
+  validation {
+    condition = contains(
+      ["dev", "uat", "prod"],
+      lower(var.environment)
+    )
+    error_message = "Environment must be dev, uat, or prod."
+  }
+}
+
 variable "virtual_networks" {
   description = "Azure Virtual Network configurations"
 
