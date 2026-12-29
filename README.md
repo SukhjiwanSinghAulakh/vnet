@@ -31,31 +31,31 @@ Reusable Terraform module to create multiple Azure Virtual Networks.
 
 ```hcl
 virtual_networks = {{
-  dev = {{
+  dev = {
     name                = "vnet-dev"
     resource_group_name = "rg-dev"
     location            = "East US"
     address_space       = ["10.0.0.0/16"]
   }}
 
-  prod = {{
+  prod = {
     name                = "vnet-prod"
     resource_group_name = "rg-prod"
     location            = "East US"
     address_space       = ["10.1.0.0/16"]
     dns_servers         = ["10.1.0.4"]
-  }}
-}}
+  }
+}
 ```
 
 ## Root module call
 
 ```hcl
-module "vnet" {{
+module "vnet" {
   source           = "../../modules/vnet" (or)   source= "git::https://github.com/SukhjiwanSinghAulakh/vnet.git"
   virtual_networks = var.virtual_networks
   depends_on       = [module.resource_group]
-}}
+}
 ```
 
 ## Input explanation
