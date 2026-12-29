@@ -52,7 +52,7 @@ virtual_networks = {{
 
 ```hcl
 module "vnet" {{
-  source           = "../../modules/vnet"
+  source           = "../../modules/vnet" (or)   source= "git::https://github.com/SukhjiwanSinghAulakh/vnet.git"
   virtual_networks = var.virtual_networks
   depends_on       = [module.resource_group]
 }}
@@ -68,7 +68,7 @@ module "vnet" {{
 ## Run
 
 ```bash
-terraform init
+terraform init (or) terraform init -upgrade
 terraform fmt -recursive
 terraform validate
 terraform plan
