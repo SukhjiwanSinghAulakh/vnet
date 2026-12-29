@@ -3,7 +3,7 @@ resource "azurerm_virtual_network" "vnet" {
 
   name                = "${lower(var.environment)}-vnet-${each.value.name}"
   resource_group_name =  data.azurerm_resource_group.rg[each.key].name
-  location            =  data.azurerm_resource_group.rg[each.key].location
+  location            =  each.value.location
   address_space       = each.value.address_space
 
   dns_servers             = each.value.dns_servers
